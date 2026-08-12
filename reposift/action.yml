@@ -1,0 +1,47 @@
+name: RepoSift context bundle
+description: Build a compact, secret-safe repository context artifact for AI coding agents.
+author: YOUR_GITHUB_USERNAME
+branding:
+  icon: filter
+  color: green
+inputs:
+  path:
+    description: Repository path to scan
+    required: false
+    default: .
+  query:
+    description: Task or question used to rank files
+    required: false
+    default: ""
+  budget:
+    description: Approximate token budget
+    required: false
+    default: "8000"
+  format:
+    description: Output format, markdown or json
+    required: false
+    default: markdown
+  output:
+    description: Output file path
+    required: false
+    default: reposift-context.md
+runs:
+  using: composite
+  steps:
+    - name: Install RepoSift
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Build context bundle
+      shell: bash
+      run: >-
+        reposift "$REPOSIFT_PATH"
+        --query "$REPOSIFT_QUERY"
+        --budget "$REPOSIFT_BUDGET"
+        --format "$REPOSIFT_FORMAT"
+        --output "$REPOSIFT_OUTPUT"
+      env:
+        REPOSIFT_PATH: ${{ inputs.path }}
+        REPOSIFT_QUERY: ${{ inputs.query }}
+        REPOSIFT_BUDGET: ${{ inputs.budget }}
+        REPOSIFT_FORMAT: ${{ inputs.format }}
+        REPOSIFT_OUTPUT: ${{ inputs.output }}
