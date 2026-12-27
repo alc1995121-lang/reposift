@@ -4,7 +4,7 @@
 
 **Give AI coding agents the right repository context, not the whole repository.**
 
-[![CI](https://github.com/YOUR_GITHUB_USERNAME/reposift/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/reposift/actions/workflows/ci.yml)
+[![CI](https://github.com/alc1995121-lang/reposift/actions/workflows/ci.yml/badge.svg)](https://github.com/alc1995121-lang/reposift/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
@@ -35,15 +35,15 @@ repository + task
 Requires Python 3.10 or newer.
 
 ```bash
-pipx install git+https://github.com/YOUR_GITHUB_USERNAME/reposift.git
+pipx install "git+https://github.com/alc1995121-lang/reposift.git#subdirectory=reposift"
 reposift . --query "fix OAuth refresh token race" --budget 12000 -o context.md
 ```
 
 After the package is published to PyPI, use `pipx install reposift`. For development:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/reposift.git
-cd reposift
+git clone https://github.com/alc1995121-lang/reposift.git
+cd reposift/reposift
 python -m pip install -e .
 reposift . -q "add JSON output" -o context.md
 ```
@@ -95,7 +95,7 @@ Use RepoSift from a workflow in the same repository:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: YOUR_GITHUB_USERNAME/reposift@v0.1.0
+- uses: alc1995121-lang/reposift/reposift@main
   with:
     query: "${{ github.event.issue.title }} ${{ github.event.issue.body }}"
     budget: "8000"
@@ -115,7 +115,7 @@ RepoSift skips common dependency, build, cache, and VCS directories. It also:
 - uses `git ls-files` when available, so `.gitignore` is honored;
 - excludes `.env`, private keys, certificates, and common credential filenames;
 - skips binary files and symlinks that resolve outside the repository;
-- redacts common OpenAI, GitHub, AWS, password, secret, and token patterns;
+- redacts common OpenAI, GitHub, AWS, Slack, JWT, Bearer-token, PEM private-key, password, and secret patterns;
 - processes everything locally and performs no network requests.
 
 Redaction is a backstop, not a formal secret-scanning guarantee. Always review generated context before sharing it.
