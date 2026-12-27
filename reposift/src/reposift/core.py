@@ -68,6 +68,17 @@ SECRET_PATTERNS = (
         r"(?i)(\b(?:api[_-]?key|access[_-]?token|auth[_-]?token|password|secret)\b"
         r"\s*[:=]\s*[\"']?)([^\s\"'#]{8,})"
     ),
+    # JSON Web Tokens (header.payload.signature, base64url)
+    re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"),
+    # Slack tokens
+    re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
+    # Authorization: Bearer <token>
+    re.compile(r"(?i)(\bBearer\s+)([A-Za-z0-9._~+/=-]{16,})"),
+    # PEM private key blocks
+    re.compile(
+        r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----",
+        re.DOTALL,
+    ),
 )
 
 
@@ -178,11 +189,14 @@ def redact_secrets(content: str) -> tuple[str, int]:
 
 
 def _query_terms(query: str) -> list[str]:
-    return sorted(
-        {term.lower() for term in re.findall(r"[A-Za-z0-9_./-]{2,}", query)},
-        key=len,
-        reverse=True,
-    )
+    terms = {term.lower() for term in re.findall(r"[A-Za-z0-9_./-]{2,}", query)}
+    # CJK text has no word spaces, so index character bigrams (and the full
+    # run when short) to let Chinese/Japanese/Korean queries rank files.
+    for run in re.findall(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]+", query):
+        if len(run) <= 4:
+            terms.add(run)
+        terms.update(run[i : i + 2] for i in range(len(run) - 1))
+    return sorted(terms, key=len, reverse=True)
 
 
 def _rank(path: str, content: str, terms: list[str]) -> tuple[int, str]:
