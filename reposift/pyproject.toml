@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "reposift"
-version = "0.1.0"
+version = "0.2.0"
 description = "Build compact, secret-safe repository context for AI coding agents."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [
-  { name = "YOUR_NAME" }
+  { name = "BanQiang Zhou" }
 ]
 keywords = ["ai", "coding-agent", "context", "repository", "llm"]
 classifiers = [
@@ -30,8 +30,8 @@ dependencies = []
 dev = ["pytest>=8.0", "ruff>=0.9"]
 
 [project.urls]
-Homepage = "https://github.com/YOUR_GITHUB_USERNAME/reposift"
-Issues = "https://github.com/YOUR_GITHUB_USERNAME/reposift/issues"
+Homepage = "https://github.com/alc1995121-lang/reposift"
+Issues = "https://github.com/alc1995121-lang/reposift/issues"
 
 [project.scripts]
 reposift = "reposift.cli:main"
