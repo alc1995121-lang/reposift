@@ -17,15 +17,15 @@ RepoSift 是一个本地优先的小型 CLI。它根据任务描述筛选和排�
 需要 Python 3.10 或更高版本。
 
 ```bash
-pipx install git+https://github.com/YOUR_GITHUB_USERNAME/reposift.git
+pipx install "git+https://github.com/alc1995121-lang/reposift.git#subdirectory=reposift"
 reposift . --query "修复 OAuth refresh token 并发问题" --budget 12000 -o context.md
 ```
 
 发布到 PyPI 后，可使用 `pipx install reposift`。开发环境可从源码安装：
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/reposift.git
-cd reposift
+git clone https://github.com/alc1995121-lang/reposift.git
+cd reposift/reposift
 python -m pip install -e .
 reposift . -q "增加 JSON 输出" -o context.md
 ```
@@ -35,11 +35,11 @@ reposift . -q "增加 JSON 输出" -o context.md
 
 ## 主要能力
 
-- 根据任务关键词对路径和文件内容进行可解释排序；
+- 根据任务关键词对路径和文件内容进行可解释排序，中文查询按双字词组匹配；
 - 在近似 token 预算内选择和截断内容；
 - Git 仓库中自动遵守 `.gitignore`；
 - 跳过二进制、私钥、`.env`、依赖和构建目录；
-- 遮盖常见 OpenAI、GitHub、AWS、密码、secret 和 token 格式；
+- 遮盖常见 OpenAI、GitHub、AWS、Slack、JWT、Bearer token、PEM 私钥、密码和 secret 格式；
 - 输出 Markdown 或结构化 JSON，结果稳定、方便审查。
 
 ## 常用命令
