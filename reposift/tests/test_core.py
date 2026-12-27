@@ -82,3 +82,31 @@ def test_symlink_outside_root_is_skipped(tmp_path: Path) -> None:
     bundle = build_bundle(tmp_path, token_budget=1000)
 
     assert not bundle.files
+
+
+def test_chinese_query_ranks_matching_file_first(tmp_path: Path) -> None:
+    write(tmp_path, "src/login.py", "# 处理用户登录和令牌刷新\ndef login(): ...\n")
+    write(tmp_path, "src/colors.py", "BLUE = '#00f'  # 颜色定义\n")
+
+    bundle = build_bundle(tmp_path, query="修复登录令牌刷新", token_budget=1000)
+
+    assert bundle.files[0].path == "src/login.py"
+    assert bundle.files[0].score > bundle.files[1].score
+
+
+def test_redacts_jwt_slack_bearer_and_pem() -> None:
+    jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signaturepart123"
+    source = (
+        f"token={jwt}\n"
+        "slack=xoxb-1234567890-abcdefghij\n"
+        "Authorization: Bearer abcdefghijklmnopqrstuvwxyz012345\n"
+        "-----BEGIN RSA PRIVATE KEY-----\nMIIBOgIBAAJBAK\n-----END RSA PRIVATE KEY-----\n"
+    )
+
+    redacted, count = redact_secrets(source)
+
+    assert jwt not in redacted
+    assert "xoxb-" not in redacted
+    assert "abcdefghijklmnopqrstuvwxyz012345" not in redacted
+    assert "MIIBOgIBAAJBAK" not in redacted
+    assert count >= 4
