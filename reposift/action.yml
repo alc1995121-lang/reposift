@@ -1,6 +1,6 @@
 name: RepoSift context bundle
 description: Build a compact, secret-safe repository context artifact for AI coding agents.
-author: YOUR_GITHUB_USERNAME
+author: alc1995121-lang
 branding:
   icon: filter
   color: green
