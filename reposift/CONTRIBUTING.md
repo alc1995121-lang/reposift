@@ -5,8 +5,8 @@ Thanks for improving RepoSift. Small, focused pull requests with tests are the e
 ## Set up the project
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/reposift.git
-cd reposift
+git clone https://github.com/alc1995121-lang/reposift.git
+cd reposift/reposift
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 python -m pip install -e ".[dev]"
@@ -17,7 +17,7 @@ pytest
 
 1. Open an issue first for behavior changes or features larger than a small fix.
 2. Keep the change focused and include tests for observable behavior.
-3. Run `ruff check .` and `pytest`.
+3. Run `ruff check src tests` and `pytest`.
 4. Update user-facing documentation when flags or behavior change.
 5. Never commit real credentials or generated context containing private code.
 
