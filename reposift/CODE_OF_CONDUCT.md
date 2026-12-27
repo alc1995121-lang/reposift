@@ -14,7 +14,7 @@ Unacceptable behavior includes sexualized language or attention, trolling, insul
 
 Project maintainers may remove, edit, or reject contributions and may temporarily or permanently ban contributors for behavior they consider inappropriate, threatening, offensive, or harmful.
 
-Report conduct issues privately to `YOUR_CONTACT_EMAIL`. Replace this placeholder before publishing. Reports will be reviewed promptly and handled confidentially.
+Report conduct issues privately to `alc1995121@gmail.com`. Reports will be reviewed promptly and handled confidentially.
 
 ## Attribution
 
